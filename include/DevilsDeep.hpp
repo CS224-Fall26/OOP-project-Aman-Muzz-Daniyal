@@ -15,6 +15,7 @@ private:
     vector<sf::Vector2f> aarijVelocities;
     int coinsNeeded;
     int aarijCount;
+    sf::Texture aarijTexture;
 
     sf::Vector2f randomPoint(float minX) const;
 

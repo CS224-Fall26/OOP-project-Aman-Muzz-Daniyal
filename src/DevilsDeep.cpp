@@ -18,7 +18,8 @@ Call reset() to prepare the round
 */
 DevilsDeep::DevilsDeep()
     : Minigame("Devil's Deep", "Collect coins with WASD / arrows. Avoid the Evil Aarijs!", 30.0f),
-      playerPosition(), coins(), aarijPositions(), aarijVelocities(), coinsNeeded(8), aarijCount(5){
+      playerPosition(), coins(), aarijPositions(), aarijVelocities(), coinsNeeded(8), aarijCount(5), aarijTexture(){
+    aarijTexture.loadFromFile("assets/sprites/aarij.png");
     reset();
 }
 
@@ -30,7 +31,8 @@ Call reset() to prepare player, coins and enemies
 */
 DevilsDeep::DevilsDeep(float timeLimit, int coinsNeeded, int aarijCount)
     : Minigame("Devil's Deep", "Collect " + to_string(coinsNeeded) + " coins with WASD / arrows. Avoid the Evil Aarijs!", timeLimit),
-      playerPosition(), coins(), aarijPositions(), aarijVelocities(), coinsNeeded(coinsNeeded), aarijCount(aarijCount){
+      playerPosition(), coins(), aarijPositions(), aarijVelocities(), coinsNeeded(coinsNeeded), aarijCount(aarijCount), aarijTexture(){
+    aarijTexture.loadFromFile("assets/sprites/aarij.png");
     reset();
 }
 
@@ -136,13 +138,13 @@ void DevilsDeep::update(float dt){
 
     for (int i = 0; i < (int)aarijPositions.size(); i += 1){
         aarijPositions[i] += aarijVelocities[i] * dt;
-        if (aarijPositions[i].x < LEFT || aarijPositions[i].x > RIGHT - 36.0f){
+        if (aarijPositions[i].x < LEFT || aarijPositions[i].x > RIGHT - 44.0f){
             aarijVelocities[i].x = -aarijVelocities[i].x;
         }
-        if (aarijPositions[i].y < TOP || aarijPositions[i].y > BOTTOM - 36.0f){
+        if (aarijPositions[i].y < TOP || aarijPositions[i].y > BOTTOM - 44.0f){
             aarijVelocities[i].y = -aarijVelocities[i].y;
         }
-        sf::FloatRect aarijBox(aarijPositions[i].x, aarijPositions[i].y, 36.0f, 36.0f);
+        sf::FloatRect aarijBox(aarijPositions[i].x, aarijPositions[i].y, 44.0f, 44.0f);
         if (playerBox.intersects(aarijBox)){
             finish(score >= coinsNeeded);
             return;
@@ -177,16 +179,14 @@ void DevilsDeep::draw(sf::RenderWindow& window, const sf::Font& font) const{
         window.draw(coin);
     }
 
-    sf::RectangleShape aarij(sf::Vector2f(36.0f, 36.0f));
-    aarij.setFillColor(sf::Color(200, 30, 30));
-    aarij.setOutlineColor(sf::Color::Black);
-    aarij.setOutlineThickness(2.0f);
+    sf::RectangleShape aarij(sf::Vector2f(44.0f, 44.0f));
+    aarij.setTexture(&aarijTexture);
     sf::Text aarijLabel("Evil Aarij", font, 11);
     aarijLabel.setFillColor(sf::Color::White);
     for (int i = 0; i < (int)aarijPositions.size(); i += 1){
         aarij.setPosition(aarijPositions[i]);
         window.draw(aarij);
-        aarijLabel.setPosition(aarijPositions[i].x - 8.0f, aarijPositions[i].y - 15.0f);
+        aarijLabel.setPosition(aarijPositions[i].x - 4.0f, aarijPositions[i].y - 15.0f);
         window.draw(aarijLabel);
     }
 

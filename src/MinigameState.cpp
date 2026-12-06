@@ -55,6 +55,9 @@ void MinigameState::handleInput(const sf::Event& event){
             phase = PHASE_PLAYING;
         }
     }
+    else if (phase == PHASE_PLAYING){
+        minigame->handleInput(event);
+    }
     else if (phase == PHASE_RESULT){
         if (retryButton.isClicked(event) && game->getHero()->spendGold(RETRY_COST)){
             minigame->reset();
@@ -62,6 +65,7 @@ void MinigameState::handleInput(const sf::Event& event){
         }
         else if (continueButton.isClicked(event)){
             game->getHero()->addGold(minigame->getGoldReward());
+            game->getHero()->addScore(minigame->getScore() * 10);
             game->startShop();
         }
     }
@@ -82,6 +86,9 @@ void MinigameState::update(float dt){
         if (minigame->isFinished()){
             phase = PHASE_RESULT;
             retryButton.setEnabled(game->getHero()->getGold() >= RETRY_COST);
+            if (!minigame->isWon()){
+                game->getHero()->addScore(-FAIL_SCORE_COST); // lose score for failing
+            }
         }
     }
 }
@@ -108,12 +115,12 @@ void MinigameState::draw(sf::RenderWindow& window) const{
     if (phase == PHASE_RESULT){
         drawPanel(window, 230.0f, 200.0f, 500.0f, 270.0f);
         if (minigame->isWon()){
-            drawCenteredText(window, "You made it out!", 32, 225.0f, sf::Color(130, 220, 130));
+            drawCenteredText(window, "You won!", 32, 225.0f, sf::Color(130, 220, 130));
         }
         else{
-            drawCenteredText(window, "The Evil Aarijs got you!", 32, 225.0f, sf::Color(230, 90, 90));
+            drawCenteredText(window, "You lost!", 32, 225.0f, sf::Color(230, 90, 90));
         }
-        drawCenteredText(window, "Coins collected: " + to_string(minigame->getScore()), 20, 290.0f, sf::Color::White);
+        drawCenteredText(window, "Score: " + to_string(minigame->getScore()) + (minigame->isWon() ? "" : "   (failed: -" + to_string(FAIL_SCORE_COST) + " score)"), 20, 290.0f, sf::Color::White);
         drawCenteredText(window, "Reward: " + to_string(minigame->getGoldReward()) + " gold", 20, 325.0f, sf::Color(240, 200, 80));
         retryButton.draw(window);
         continueButton.draw(window);

@@ -22,6 +22,7 @@ public:
     static const int PHASE_PLAYING = 1;
     static const int PHASE_RESULT = 2;
     static const int RETRY_COST = 5;
+    static const int FAIL_SCORE_COST = 50;
 
     MinigameState();
     MinigameState(Game* game, Minigame* minigame);

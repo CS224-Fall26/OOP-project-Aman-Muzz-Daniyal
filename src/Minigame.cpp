@@ -80,6 +80,10 @@ void Minigame::setPlayerSprite(const CharacterSprite* sprite){
     playerSprite = sprite;
 }
 
+// does nothing by default, minigames that need input override it
+void Minigame::handleInput(const sf::Event& event){
+}
+
 /*
 MinigameState requests the reward for the current result
 If won, calculate score * 3 + 20; otherwise calculate score * 2
