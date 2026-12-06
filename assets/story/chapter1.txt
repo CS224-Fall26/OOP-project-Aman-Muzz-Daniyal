@@ -3,7 +3,7 @@ NPC Elder Rowan;Village Elder;200;170;60
 NPC Mira;Trader;210;120;160
 SCENE Village of Talwarpur;0;60;90;130
 LINE Elder Rowan;Traveller! The Crystal of Light has been shattered.
-LINE Elder Rowan;The Shadow Lord split it into four shards and hid them.
+LINE Elder Rowan;The Shadow Lord split it into three shards and hid them.
 LINE HERO;Where is the first shard?
 LINE Elder Rowan;The Forest Guardian holds it, deep in the Whispering Forest.
 LINE Elder Rowan;Will you help us, traveller?

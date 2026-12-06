@@ -9,5 +9,6 @@ LINE Old Tamsin;Want some advice before you climb?
 CHOICE Yes, please.;Raise your defence and keep your distance. Take this too.;20
 CHOICE I do not need advice.;Brave, or foolish. We will soon see.;0
 SCENE The Icy Pass;0;170;200;230
-LINE Old Tamsin;The pass is cursed. The Aarijs have followed you here.
-LINE Old Tamsin;Collect more coins this time. The armoury here has better steel.
+LINE Old Tamsin;Only the winner of the race may climb the pass.
+LINE Old Tamsin;Sir Asadullah has never lost. Jump his fences and beat him to the top!
+LINE Old Tamsin;Win, and the armoury here has better steel for you.

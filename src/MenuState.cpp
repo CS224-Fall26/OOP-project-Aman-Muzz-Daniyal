@@ -69,12 +69,11 @@ void MenuState::draw(sf::RenderWindow& window) const{
         drawCenteredText(window, "How to Play", 30, 110.0f, sf::Color(240, 200, 80));
         drawText(window, "Pick a hero: Knight, Mage or Rogue. Each has a special move.", 17, 160.0f, 170.0f);
         drawText(window, "Story: Space / Enter / click to continue, 1-2 or click for choices.", 17, 160.0f, 205.0f);
-        drawText(window, "Minigames: WASD or arrow keys to move.", 17, 160.0f, 240.0f);
+        drawText(window, "Minigames: each one shows its controls first. Failing costs score.", 17, 160.0f, 240.0f);
         drawText(window, "Shop: spend gold on weapons, armour and trinkets.", 17, 160.0f, 275.0f);
-        drawText(window, "Arena: A/D or arrows move, W/Up jump, S/Down block.", 17, 160.0f, 310.0f);
-        drawText(window, "J/Z quick attack, K/X power attack, L/C special. Jump the '!!' slams!", 17, 160.0f, 335.0f);
-        drawText(window, "Win fights to earn gold, XP and crystal shards.", 17, 160.0f, 370.0f);
-        drawText(window, "Level up to spend stat points. Collect all 4 shards!", 17, 160.0f, 405.0f);
+        drawText(window, "Boss: A/D move, W jump over attacks, Space attack, Q special.", 17, 160.0f, 310.0f);
+        drawText(window, "Beat each boss to win a crystal shard. Esc pauses the game.", 17, 160.0f, 345.0f);
+        drawText(window, "Win all 3 shards: 2 guardians, then the Shadow Lord!", 17, 160.0f, 380.0f);
         drawCenteredText(window, "Click or press any key to close", 15, 470.0f, sf::Color(180, 180, 180));
     }
 }

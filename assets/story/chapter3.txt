@@ -1,0 +1,16 @@
+TITLE Chapter 3: The Shadow Keep
+NPC Master Alchemist;Potion Maker;170;120;210
+NPC Shadow Lord;Final Boss;90;40;120
+SCENE Gates of the Shadow Keep;1;30;20;45
+LINE Shadow Lord;So, the little hero has taken two of my shards.
+LINE HERO;And I have come for the last one.
+LINE Shadow Lord;Vines and ice answer to me now. You cannot win.
+LINE Shadow Lord;Turn back, and I may let you live.
+CHOICE Never!;Then you will fall like all the others!;0
+CHOICE I came here to end this.;Brave words. Let us see if your blade agrees.;0
+SCENE The Alchemist's Hut;0;60;40;80
+LINE Master Alchemist;You will need my potions to face him.
+LINE Master Alchemist;But the Mischievous Nafays have run wild in my workshop!
+LINE HERO;Leave them to me.
+LINE Master Alchemist;Catch the potions with your hand and never touch a Nafay.
+LINE Master Alchemist;Five of the same colour or shape in a row earns a bonus!

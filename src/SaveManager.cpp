@@ -33,6 +33,7 @@ bool SaveManager::save(const Hero& hero, int chapter) const{
     for (int i = 0; i < inventory.getSize(); i += 1){
         file << inventory[i] << "\n";
     }
+    file << hero.getScore() << "\n";
     return true;
 }
 
@@ -68,6 +69,10 @@ Hero* SaveManager::load(int& chapter) const{
             name = name.substr(1);
         }
         hero->getInventory().addItem(name, type, price, Stats(strength, defence, agility, vitality));
+    }
+    int score = 0;
+    if (file >> score){ // score is the last thing in the file
+        hero->addScore(score);
     }
     hero->refreshAppearance();
     hero->restoreFullHealth();

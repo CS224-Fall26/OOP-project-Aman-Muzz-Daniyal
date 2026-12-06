@@ -5,10 +5,10 @@
 #include "Rogue.hpp"
 using namespace std;
 
-Hero::Hero() : Character(), level(1), experience(0), gold(50), statPoints(0), shards(0), inventory(){}
+Hero::Hero() : Character(), level(1), experience(0), gold(50), statPoints(0), shards(0), score(0), inventory(){}
 
 Hero::Hero(const string& name, const Stats& baseStats, const sf::Color& color)
-    : Character(name, baseStats, 150.0, color), level(1), experience(0), gold(50), statPoints(0), shards(0), inventory(){
+    : Character(name, baseStats, 150.0, color), level(1), experience(0), gold(50), statPoints(0), shards(0), score(0), inventory(){
 }
 Hero::~Hero(){}
 
@@ -32,6 +32,9 @@ int Hero::getStatPoints() const{
 }
 int Hero::getShards() const{
     return shards;
+}
+int Hero::getScore() const{
+    return score;
 }
 Inventory& Hero::getInventory(){
     return inventory;
@@ -72,6 +75,13 @@ bool Hero::spendStatPoint(int statIndex){
 }
 void Hero::addShard(){
     shards += 1;
+}
+// score can't go below 0
+void Hero::addScore(int amount){
+    score += amount;
+    if (score < 0){
+        score = 0;
+    }
 }
 void Hero::setProgress(int level, int experience, int gold, int statPoints, int shards){
     this->level = level;

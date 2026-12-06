@@ -180,7 +180,7 @@ void StoryState::draw(sf::RenderWindow& window) const{
 
     drawText(window, storyManager.getChapterTitle(), 22, 20.0f, 15.0f, sf::Color(240, 200, 80));
     drawText(window, scene.getTitle(), 16, 20.0f, 45.0f, sf::Color(220, 220, 220));
-    drawText(window, "Gold: " + to_string(hero->getGold()), 16, 820.0f, 15.0f, sf::Color(240, 200, 80));
+    drawText(window, "Gold: " + to_string(hero->getGold()) + "    Shards: " + to_string(hero->getShards()) + " / 3", 16, 700.0f, 15.0f, sf::Color(240, 200, 80));
 
     hero->draw(window, game->getFont());
     if (scene.getNpc() != nullptr){

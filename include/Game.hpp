@@ -27,13 +27,14 @@ private:
     SaveManager saveManager;
     MinigameFactory minigameFactory;
     int chapter;
-
-    static const int LAST_BUILT_CHAPTER = 2;
+    bool paused;
 
     void applyPendingState();
     void setHero(Hero* newHero);
 
 public:
+    static const int FINAL_CHAPTER = 3; // shadow lord chapter
+
     Game();
     Game(unsigned int width, unsigned int height, const string& title);
     ~Game();
@@ -57,10 +58,7 @@ public:
     void startChapter();
     void startMinigame();
     void startShop();
-    void startArena();
-    void showLevelUp();
     void finishChapter();
-    void showGameOver(const string& message, bool canRetry);
 };
 
 #endif

@@ -12,6 +12,7 @@ private:
     int gold;
     int statPoints;
     int shards;
+    int score;
     Inventory inventory;
 public:
     static const int KNIGHT = 0;
@@ -27,6 +28,7 @@ public:
     int getGold() const;
     int getStatPoints() const;
     int getShards() const;
+    int getScore() const;
     Inventory& getInventory();
     const Inventory& getInventory() const;
     void addGold(int amount);
@@ -34,6 +36,7 @@ public:
     bool addExperience(int amount);
     bool spendStatPoint(int statIndex);
     void addShard();
+    void addScore(int amount);
     void setProgress(int level, int experience, int gold, int statPoints, int shards);
     void refreshAppearance();
     virtual int useSpecial(Character& target) = 0;

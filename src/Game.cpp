@@ -2,22 +2,18 @@
 #include "Game.hpp"
 #include "GameState.hpp"
 #include "Hero.hpp"
-#include "MiniBoss.hpp"
 #include "MenuState.hpp"
 #include "HeroSelectState.hpp"
 #include "StoryState.hpp"
 #include "MinigameState.hpp"
 #include "ShopState.hpp"
-#include "ArenaState.hpp"
-#include "LevelUpState.hpp"
-#include "GameOverState.hpp"
 #include "SoundManager.hpp"
 
 using namespace std;
 
 Game::Game()
     : window(sf::VideoMode(WINDOW_WIDTH, WINDOW_HEIGHT), "Teen Talwar", sf::Style::Titlebar | sf::Style::Close),
-      font(), currentState(nullptr), pendingState(nullptr), hero(nullptr), storyManager(), saveManager(), minigameFactory(), chapter(1){
+      font(), currentState(nullptr), pendingState(nullptr), hero(nullptr), storyManager(), saveManager(), minigameFactory(), chapter(1), paused(false){
     window.setFramerateLimit(60);
     font.loadFromFile("assets/fonts/DejaVuSans.ttf");
     SoundManager::getInstance().playMusic("assets/audio/theme.ogg");
@@ -26,7 +22,7 @@ Game::Game()
 
 Game::Game(unsigned int width, unsigned int height, const string& title)
     : window(sf::VideoMode(width, height), title, sf::Style::Titlebar | sf::Style::Close),
-      font(), currentState(nullptr), pendingState(nullptr), hero(nullptr), storyManager(), saveManager("save.txt"), minigameFactory(4), chapter(1){
+      font(), currentState(nullptr), pendingState(nullptr), hero(nullptr), storyManager(), saveManager("save.txt"), minigameFactory(4), chapter(1), paused(false){
     window.setFramerateLimit(60);
     font.loadFromFile("assets/fonts/DejaVuSans.ttf");
     SoundManager::getInstance().playMusic("assets/audio/theme.ogg");
@@ -49,17 +45,28 @@ void Game::run(){
             if (event.type == sf::Event::Closed){
                 window.close();
             }
-            else if (currentState != nullptr){
+            else if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape){
+                paused = !paused; // esc to pause
+            }
+            else if (currentState != nullptr && !paused){
                 currentState->handleInput(event);
             }
         }
-        if (currentState != nullptr){
+        if (currentState != nullptr && !paused){
             currentState->update(dt);
         }
         applyPendingState();
         window.clear(sf::Color(20, 20, 35));
         if (currentState != nullptr){
             currentState->draw(window);
+        }
+        if (paused){
+            sf::RectangleShape shade(sf::Vector2f((float)WINDOW_WIDTH, (float)WINDOW_HEIGHT));
+            shade.setFillColor(sf::Color(0, 0, 0, 160));
+            window.draw(shade);
+            sf::Text text("PAUSED - press Esc to resume", font, 30);
+            text.setPosition(WINDOW_WIDTH / 2.0f - text.getLocalBounds().width / 2.0f, 270.0f);
+            window.draw(text);
         }
         window.display();
     }
@@ -134,13 +141,13 @@ bool Game::continueGame(){
 }
 
 void Game::startChapter(){
-    if (chapter > LAST_BUILT_CHAPTER){
-        showGameOver("Chapters 3 and 4 are coming soon. Demo complete!", false);
+    if (chapter > FINAL_CHAPTER){
+        showMenu();
         return;
     }
     hero->setPositionX(150.0f);
     if (!storyManager.loadChapter(chapter)){
-        showGameOver("Could not load the story file for this chapter.", false);
+        showMenu();
         return;
     }
     requestState(new StoryState(this));
@@ -154,22 +161,9 @@ void Game::startShop(){
     requestState(new ShopState(this));
 }
 
-void Game::startArena(){
-    hero->restoreFullHealth();
-    hero->setPositionX(150.0f);
-    requestState(new ArenaState(this, MiniBoss::createForChapter(chapter)));
-}
-
-void Game::showLevelUp(){
-    requestState(new LevelUpState(this));
-}
 
 void Game::finishChapter(){
     chapter += 1;
     saveManager.save(*hero, chapter);
     startChapter();
-}
-
-void Game::showGameOver(const string& message, bool canRetry){
-    requestState(new GameOverState(this, message, canRetry));
 }
