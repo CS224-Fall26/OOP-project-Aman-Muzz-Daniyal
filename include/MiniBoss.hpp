@@ -14,7 +14,7 @@ public:
     MiniBoss();
     MiniBoss(const string& name, const Stats& baseStats, const sf::Color& color, int rewardGold, int rewardExperience,
              const string& specialName, int specialDamage, int specialInterval);
-    const string& getSpecialName() const;
+    virtual string getSpecialName() const;
     int getSpecialDamage() const;
     int chooseAction(float distance, int turnNumber) const override;
     void draw(sf::RenderWindow& window, const sf::Font& font) const override;

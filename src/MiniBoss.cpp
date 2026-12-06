@@ -11,7 +11,7 @@ MiniBoss::MiniBoss(const string& name, const Stats& baseStats, const sf::Color& 
     : Enemy(name, baseStats, color, rewardGold, rewardExperience), specialName(specialName), specialDamage(specialDamage), specialInterval(specialInterval){
 }
 
-const string& MiniBoss::getSpecialName() const{
+string MiniBoss::getSpecialName() const{
     return specialName;
 }
 int MiniBoss::getSpecialDamage() const{
@@ -37,17 +37,15 @@ string MiniBoss::getTitle() const{
 MiniBoss* MiniBoss::createForChapter(int chapter){
     MiniBoss* boss = nullptr;
     if (chapter == 2){
-        boss = new MiniBoss("Frost Giant", Stats(9, 6, 2, 13), sf::Color(140, 200, 230), 120, 220, "Ice Boulder", 22, 4);
-        boss->getSprite().setScale(4.5);
+        boss = new MiniBoss("Frost Giant", Stats(9, 6, 2, 10), sf::Color(140, 200, 230), 120, 220, "Ice Boulder", 22, 4);
+        boss->getSprite().setScale(1.0);
         boss->getSprite().loadTexture("assets/sprites/frost_giant.png");
     }
     // warna for chapter 1
     else{
-        boss = new MiniBoss("Forest Guardian", Stats(6, 4, 3, 9), sf::Color(70, 130, 50), 60, 120, "Vine Lash", 14, 4);
-        boss->getSprite().setScale(4.0);
+        boss = new MiniBoss("Forest Guardian", Stats(6, 4, 3, 7), sf::Color(70, 130, 50), 60, 120, "Vine Lash", 14, 4);
+        boss->getSprite().setScale(1.0);
         boss->getSprite().loadTexture("assets/sprites/forest_guardian.png");
     }
     return boss;
 }
-
-// need to add more chapters and there mini bosses for chap 3 and 4 for knightrunner and alchimest ones 
