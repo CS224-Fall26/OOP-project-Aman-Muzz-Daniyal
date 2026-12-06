@@ -58,6 +58,7 @@ public:
     void startChapter();
     void startMinigame();
     void startShop();
+    void startBossFight();
     void finishChapter();
 };
 
