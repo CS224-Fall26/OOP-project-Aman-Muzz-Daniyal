@@ -7,6 +7,8 @@
 #include "StoryState.hpp"
 #include "MinigameState.hpp"
 #include "ShopState.hpp"
+#include "BossState.hpp"
+#include "FinalBoss.hpp"
 #include "SoundManager.hpp"
 
 using namespace std;
@@ -145,6 +147,8 @@ void Game::startChapter(){
         showMenu();
         return;
     }
+    hero->restoreFullHealth();
+    hero->setHeightAboveGround(0.0f);
     hero->setPositionX(150.0f);
     if (!storyManager.loadChapter(chapter)){
         showMenu();
@@ -161,6 +165,19 @@ void Game::startShop(){
     requestState(new ShopState(this));
 }
 
+// mini boss for chapter 1 and 2, shadow lord for the last chapter
+void Game::startBossFight(){
+    hero->restoreFullHealth();
+    hero->setPositionX(150.0f);
+    MiniBoss* boss = nullptr;
+    if (chapter == FINAL_CHAPTER){
+        boss = new FinalBoss();
+    }
+    else{
+        boss = MiniBoss::createForChapter(chapter);
+    }
+    requestState(new BossState(this, boss));
+}
 
 void Game::finishChapter(){
     chapter += 1;
