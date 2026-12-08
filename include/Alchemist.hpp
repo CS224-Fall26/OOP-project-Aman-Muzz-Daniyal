@@ -13,7 +13,7 @@ struct Potion{
     int shape;
 };
 
-// catch potions with the mouse, avoid the nafays
+
 class Alchemist : public Minigame{
 private:
     sf::Vector2f handPosition;
